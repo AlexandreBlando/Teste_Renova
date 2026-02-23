@@ -1,0 +1,1509 @@
+{
+  "info": {
+    "_postman_id": "d9e4a3bb-87a7-4655-845d-59c9ee76c31f",
+    "name": "fakestoreapi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51737421"
+  },
+  "item": [
+    {
+      "name": "Produtos",
+      "item": [
+        {
+          "name": "Search_Allproducts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  " pm.test('Schema is valid', function () {\r",
+                  "    pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.environment.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "    \"title\": \"Generated schema for Root\",\r",
+                  "    \"type\": \"array\",\r",
+                  "    \"items\": {\r",
+                  "        \"type\": \"object\",\r",
+                  "        \"properties\": {\r",
+                  "            \"id\": {\r",
+                  "                \"type\": \"number\"\r",
+                  "            },\r",
+                  "            \"title\": {\r",
+                  "                \"type\": \"string\"\r",
+                  "            },\r",
+                  "            \"price\": {\r",
+                  "                \"type\": \"number\"\r",
+                  "            },\r",
+                  "            \"description\": {\r",
+                  "                \"type\": \"string\"\r",
+                  "            },\r",
+                  "            \"category\": {\r",
+                  "                \"type\": \"string\"\r",
+                  "            },\r",
+                  "            \"image\": {\r",
+                  "                \"type\": \"string\"\r",
+                  "            }\r",
+                  "        },\r",
+                  "        \"required\": [\r",
+                  "            \"id\",\r",
+                  "            \"title\",\r",
+                  "            \"price\",\r",
+                  "            \"description\",\r",
+                  "            \"category\",\r",
+                  "            \"image\"\r",
+                  "        ]\r",
+                  "    }\r",
+                  "} );\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/products",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search_ProductID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  " pm.test('Schema is valid', function () {\r",
+                  "    pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.environment.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "    \"title\": \"Generated schema for Root\",\r",
+                  "    \"type\": \"object\",\r",
+                  "    \"properties\": {\r",
+                  "        \"id\": {\r",
+                  "            \"type\": \"number\"\r",
+                  "        },\r",
+                  "        \"title\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        },\r",
+                  "        \"price\": {\r",
+                  "            \"type\": \"number\"\r",
+                  "        },\r",
+                  "        \"description\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        },\r",
+                  "        \"category\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        },\r",
+                  "        \"image\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        }\r",
+                  "    },\r",
+                  "    \"required\": [\r",
+                  "        \"id\",\r",
+                  "        \"title\",\r",
+                  "        \"price\",\r",
+                  "        \"description\",\r",
+                  "        \"category\",\r",
+                  "        \"image\"\r",
+                  "    ]\r",
+                  "} );\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/products/{{productID}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products",
+                "{{productID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add_NewProduct",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  "pm.test('Schema is valid', function () {\r",
+                  "    pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validate Return Simple\", function () {\r",
+                  "pm.expect(pm.response.json().message).to.eql(\"Product created successfully\")\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "  \"type\": \"object\",\r",
+                  "  \"properties\": {\r",
+                  "    \"responseCode\": {\r",
+                  "      \"type\": \"integer\"\r",
+                  "    },\r",
+                  "    \"message\": {\r",
+                  "      \"type\": \"string\"\r",
+                  "    }\r",
+                  "  },\r",
+                  "  \"required\": [\r",
+                  "    \"responseCode\",\r",
+                  "    \"message\"\r",
+                  "  ],\r",
+                  "  \"additionalProperties\": false\r",
+                  "} );"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n    \"title\": \"Alexandre\",\r\n    \"price\": 1999.25,\r\n    \"description\": \"Teste\",\r\n    \"category\": \"men's clothing\",\r\n    \"image\": \"https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png\"\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/products",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update_ProductID",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.environment.set(\"productName\", \"tshirt\"); // Ajustar para randomico futuramente\r",
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "    \"title\": \"Generated schema for Root\",\r",
+                  "    \"type\": \"object\",\r",
+                  "    \"properties\": {\r",
+                  "        \"id\": {\r",
+                  "            \"type\": \"number\"\r",
+                  "        },\r",
+                  "        \"title\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        },\r",
+                  "        \"price\": {\r",
+                  "            \"type\": \"number\"\r",
+                  "        },\r",
+                  "        \"description\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        },\r",
+                  "        \"category\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        },\r",
+                  "        \"image\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        }\r",
+                  "    },\r",
+                  "    \"required\": [\r",
+                  "        \"id\",\r",
+                  "        \"title\",\r",
+                  "        \"price\",\r",
+                  "        \"description\",\r",
+                  "        \"category\",\r",
+                  "        \"image\"\r",
+                  "    ]\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Schema é valido\", function (){\r",
+                  " \r",
+                  "        pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  " });\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n    \"rating\": {\r\n        \"rate\": 3.9,\r\n        \"count\": 120\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/products/{{productID}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products",
+                "{{productID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete_ProductID",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{baseURL}}/products/{{productID}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "products",
+                "{{productID}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Carts",
+      "item": [
+        {
+          "name": "Search_AllCarts",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\",{\r",
+                  "    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "    \"title\": \"Generated schema for Root\",\r",
+                  "    \"type\": \"array\",\r",
+                  "    \"items\": {\r",
+                  "        \"type\": \"object\",\r",
+                  "        \"properties\": {\r",
+                  "            \"id\": {\r",
+                  "                \"type\": \"number\"\r",
+                  "            },\r",
+                  "            \"userId\": {\r",
+                  "                \"type\": \"number\"\r",
+                  "            },\r",
+                  "            \"date\": {\r",
+                  "                \"type\": \"string\"\r",
+                  "            },\r",
+                  "            \"products\": {\r",
+                  "                \"type\": \"array\",\r",
+                  "                \"items\": {\r",
+                  "                    \"type\": \"object\",\r",
+                  "                    \"properties\": {\r",
+                  "                        \"productId\": {\r",
+                  "                            \"type\": \"number\"\r",
+                  "                        },\r",
+                  "                        \"quantity\": {\r",
+                  "                            \"type\": \"number\"\r",
+                  "                        }\r",
+                  "                    },\r",
+                  "                    \"required\": [\r",
+                  "                        \"productId\",\r",
+                  "                        \"quantity\"\r",
+                  "                    ]\r",
+                  "                }\r",
+                  "            },\r",
+                  "            \"__v\": {\r",
+                  "                \"type\": \"number\"\r",
+                  "            }\r",
+                  "        },\r",
+                  "        \"required\": [\r",
+                  "            \"id\",\r",
+                  "            \"userId\",\r",
+                  "            \"date\",\r",
+                  "            \"products\",\r",
+                  "            \"__v\"\r",
+                  "        ]\r",
+                  "    }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Schema é valido\", function (){\r",
+                  " \r",
+                  "        pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  " });\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseURL}}/carts",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search_CartID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test('Schema is valid', function () {\r",
+                  "    pm.expect(tv4.validate(pm.response.json(), pm.environment.get(\"schema\"))).to.be.true;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.environment.set(\"schema\", {\r",
+                  "  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "  \"type\": \"object\",\r",
+                  "  \"properties\": {\r",
+                  "    \"id\": {\r",
+                  "      \"type\": \"integer\"\r",
+                  "    },\r",
+                  "    \"userId\": {\r",
+                  "      \"type\": \"integer\"\r",
+                  "    },\r",
+                  "    \"date\": {\r",
+                  "      \"type\": \"string\",\r",
+                  "      \"format\": \"date-time\"\r",
+                  "    },\r",
+                  "    \"products\": {\r",
+                  "      \"type\": \"array\",\r",
+                  "      \"items\": {\r",
+                  "        \"type\": \"object\",\r",
+                  "        \"properties\": {\r",
+                  "          \"productId\": {\r",
+                  "            \"type\": \"integer\"\r",
+                  "          },\r",
+                  "          \"quantity\": {\r",
+                  "            \"type\": \"integer\"\r",
+                  "          }\r",
+                  "        },\r",
+                  "        \"required\": [\r",
+                  "          \"productId\",\r",
+                  "          \"quantity\"\r",
+                  "        ],\r",
+                  "        \"additionalProperties\": false\r",
+                  "      }\r",
+                  "    },\r",
+                  "    \"__v\": {\r",
+                  "      \"type\": \"integer\"\r",
+                  "    }\r",
+                  "  },\r",
+                  "  \"required\": [\r",
+                  "    \"id\",\r",
+                  "    \"userId\",\r",
+                  "    \"date\",\r",
+                  "    \"products\",\r",
+                  "    \"__v\"\r",
+                  "  ],\r",
+                  "  \"additionalProperties\": false\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseURL}}/carts/{{cartID}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add_NewCart",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "  \"type\": \"object\",\r",
+                  "  \"properties\": {\r",
+                  "    \"id\": {\r",
+                  "      \"type\": \"integer\"\r",
+                  "    },\r",
+                  "    \"userId\": {\r",
+                  "      \"type\": \"integer\"\r",
+                  "    },\r",
+                  "    \"products\": {\r",
+                  "      \"type\": \"array\",\r",
+                  "      \"items\": {\r",
+                  "        \"type\": \"object\",\r",
+                  "        \"properties\": {\r",
+                  "          \"id\": {\r",
+                  "            \"type\": \"integer\"\r",
+                  "          },\r",
+                  "          \"title\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "          },\r",
+                  "          \"price\": {\r",
+                  "            \"type\": \"number\"\r",
+                  "          },\r",
+                  "          \"description\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "          },\r",
+                  "          \"category\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "          },\r",
+                  "          \"image\": {\r",
+                  "            \"type\": \"string\",\r",
+                  "            \"format\": \"uri\"\r",
+                  "          }\r",
+                  "        },\r",
+                  "        \"required\": [\r",
+                  "          \"id\",\r",
+                  "          \"title\",\r",
+                  "          \"price\",\r",
+                  "          \"description\",\r",
+                  "          \"category\",\r",
+                  "          \"image\"\r",
+                  "        ],\r",
+                  "        \"additionalProperties\": false\r",
+                  "      }\r",
+                  "    }\r",
+                  "  },\r",
+                  "  \"required\": [\r",
+                  "    \"id\",\r",
+                  "    \"userId\",\r",
+                  "    \"products\"\r",
+                  "  ],\r",
+                  "  \"additionalProperties\": false\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Schema é valido\", function (){\r",
+                  " \r",
+                  "        pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  " });\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"Teste\": \"Aceita indepente do que estiver escrito e não valida os dados\"\r\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/carts",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update_CartID",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "    \"title\": \"Generated schema for Root\",\r",
+                  "    \"type\": \"object\",\r",
+                  "    \"properties\": {\r",
+                  "        \"id\": {\r",
+                  "            \"type\": \"number\"\r",
+                  "        },\r",
+                  "        \"userId\": {\r",
+                  "            \"type\": \"number\"\r",
+                  "        },\r",
+                  "        \"products\": {\r",
+                  "            \"type\": \"array\",\r",
+                  "            \"items\": {\r",
+                  "                \"type\": \"object\",\r",
+                  "                \"properties\": {\r",
+                  "                    \"id\": {\r",
+                  "                        \"type\": \"number\"\r",
+                  "                    },\r",
+                  "                    \"title\": {\r",
+                  "                        \"type\": \"string\"\r",
+                  "                    },\r",
+                  "                    \"price\": {\r",
+                  "                        \"type\": \"number\"\r",
+                  "                    },\r",
+                  "                    \"description\": {\r",
+                  "                        \"type\": \"string\"\r",
+                  "                    },\r",
+                  "                    \"category\": {\r",
+                  "                        \"type\": \"string\"\r",
+                  "                    },\r",
+                  "                    \"image\": {\r",
+                  "                        \"type\": \"string\"\r",
+                  "                    }\r",
+                  "                },\r",
+                  "                \"required\": [\r",
+                  "                    \"id\",\r",
+                  "                    \"title\",\r",
+                  "                    \"price\",\r",
+                  "                    \"description\",\r",
+                  "                    \"category\",\r",
+                  "                    \"image\"\r",
+                  "                ]\r",
+                  "            }\r",
+                  "        }\r",
+                  "    },\r",
+                  "    \"required\": [\r",
+                  "        \"id\",\r",
+                  "        \"userId\",\r",
+                  "        \"products\"\r",
+                  "    ]\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Schema é valido\", function (){\r",
+                  " \r",
+                  "        pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  " });\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 1,\r\n  \"userId\": 1,\r\n  \"products\": [\r\n    {\r\n      \"id\": 1,\r\n      \"title\": \"teste\",\r\n      \"price\": 0.1,\r\n      \"description\": \"teste\",\r\n      \"category\": \"teste\",\r\n      \"image\": \"http://example.com\"\r\n    }\r\n  ]\r\n}"
+            },
+            "url": {
+              "raw": "{{baseURL}}/carts/{{cartID}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete_CartID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Schema é valido\", function (){\r",
+                  " \r",
+                  "        pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  " });\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "    \"title\": \"Generated schema for Root\",\r",
+                  "    \"type\": \"object\",\r",
+                  "    \"properties\": {\r",
+                  "        \"id\": {\r",
+                  "            \"type\": \"number\"\r",
+                  "        },\r",
+                  "        \"userId\": {\r",
+                  "            \"type\": \"number\"\r",
+                  "        },\r",
+                  "        \"products\": {\r",
+                  "            \"type\": \"array\",\r",
+                  "            \"items\": {\r",
+                  "                \"type\": \"object\",\r",
+                  "                \"properties\": {\r",
+                  "                    \"id\": {\r",
+                  "                        \"type\": \"number\"\r",
+                  "                    },\r",
+                  "                    \"title\": {\r",
+                  "                        \"type\": \"string\"\r",
+                  "                    },\r",
+                  "                    \"price\": {\r",
+                  "                        \"type\": \"number\"\r",
+                  "                    },\r",
+                  "                    \"description\": {\r",
+                  "                        \"type\": \"string\"\r",
+                  "                    },\r",
+                  "                    \"category\": {\r",
+                  "                        \"type\": \"string\"\r",
+                  "                    },\r",
+                  "                    \"image\": {\r",
+                  "                        \"type\": \"string\"\r",
+                  "                    }\r",
+                  "                },\r",
+                  "                \"required\": [\r",
+                  "                    \"id\",\r",
+                  "                    \"title\",\r",
+                  "                    \"price\",\r",
+                  "                    \"description\",\r",
+                  "                    \"category\",\r",
+                  "                    \"image\"\r",
+                  "                ]\r",
+                  "            }\r",
+                  "        }\r",
+                  "    },\r",
+                  "    \"required\": [\r",
+                  "        \"id\",\r",
+                  "        \"userId\",\r",
+                  "        \"products\"\r",
+                  "    ]\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 1,\r\n  \"userId\": 1,\r\n  \"products\": [\r\n    {\r\n      \"id\": 1,\r\n      \"title\": \"Teste\",\r\n      \"price\": 0.1,\r\n      \"description\": \"Teste\",\r\n      \"category\": \"Teste\",\r\n      \"image\": \"http://example.com\"\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/carts/{{cartID}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartID}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Search_Allusers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test('Schema is valid', function () {\r",
+                  "    pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "  \"type\": \"array\",\r",
+                  "  \"items\": {\r",
+                  "    \"type\": \"object\",\r",
+                  "    \"properties\": {\r",
+                  "      \"address\": {\r",
+                  "        \"type\": \"object\",\r",
+                  "        \"properties\": {\r",
+                  "          \"geolocation\": {\r",
+                  "            \"type\": \"object\",\r",
+                  "            \"properties\": {\r",
+                  "              \"lat\": {\r",
+                  "                \"type\": \"string\"\r",
+                  "              },\r",
+                  "              \"long\": {\r",
+                  "                \"type\": \"string\"\r",
+                  "              }\r",
+                  "            },\r",
+                  "            \"required\": [\r",
+                  "              \"lat\",\r",
+                  "              \"long\"\r",
+                  "            ],\r",
+                  "            \"additionalProperties\": false\r",
+                  "          },\r",
+                  "          \"city\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "          },\r",
+                  "          \"street\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "          },\r",
+                  "          \"number\": {\r",
+                  "            \"type\": \"integer\"\r",
+                  "          },\r",
+                  "          \"zipcode\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "          }\r",
+                  "        },\r",
+                  "        \"required\": [\r",
+                  "          \"geolocation\",\r",
+                  "          \"city\",\r",
+                  "          \"street\",\r",
+                  "          \"number\",\r",
+                  "          \"zipcode\"\r",
+                  "        ],\r",
+                  "        \"additionalProperties\": false\r",
+                  "      },\r",
+                  "      \"id\": {\r",
+                  "        \"type\": \"integer\"\r",
+                  "      },\r",
+                  "      \"email\": {\r",
+                  "        \"type\": \"string\",\r",
+                  "        \"format\": \"email\"\r",
+                  "      },\r",
+                  "      \"username\": {\r",
+                  "        \"type\": \"string\"\r",
+                  "      },\r",
+                  "      \"password\": {\r",
+                  "        \"type\": \"string\"\r",
+                  "      },\r",
+                  "      \"name\": {\r",
+                  "        \"type\": \"object\",\r",
+                  "        \"properties\": {\r",
+                  "          \"firstname\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "          },\r",
+                  "          \"lastname\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "          }\r",
+                  "        },\r",
+                  "        \"required\": [\r",
+                  "          \"firstname\",\r",
+                  "          \"lastname\"\r",
+                  "        ],\r",
+                  "        \"additionalProperties\": false\r",
+                  "      },\r",
+                  "      \"phone\": {\r",
+                  "        \"type\": \"string\"\r",
+                  "      },\r",
+                  "      \"__v\": {\r",
+                  "        \"type\": \"integer\"\r",
+                  "      }\r",
+                  "    },\r",
+                  "    \"required\": [\r",
+                  "      \"address\",\r",
+                  "      \"id\",\r",
+                  "      \"email\",\r",
+                  "      \"username\",\r",
+                  "      \"password\",\r",
+                  "      \"name\",\r",
+                  "      \"phone\",\r",
+                  "      \"__v\"\r",
+                  "    ],\r",
+                  "    \"additionalProperties\": false\r",
+                  "  }\r",
+                  "} );"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/users",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search_userID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "packages": {},
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "{{baseURL}}/users/{{userId}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add_Newuser",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "    \"title\": \"Generated schema for Root\",\r",
+                  "    \"type\": \"object\",\r",
+                  "    \"properties\": {\r",
+                  "        \"message\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        }\r",
+                  "    },\r",
+                  "    \"required\": [\r",
+                  "        \"message\"\r",
+                  "    ]\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Valida Mensagem\", function () {\r",
+                  "    pm.expect(pm.response.json().message).to.eql(\"User created successfully\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Schema é valido\", function (){\r",
+                  " \r",
+                  "        pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  " });\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n\"id\": 1,\r\n\"username\": \"Alexandre\",\r\n\"email\": \"Alexandre@teste.com\",\r\n\"password\": \"Alexandre123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/users",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update_UserID",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  "pm.globals.set(\"schema\", {\r",
+                  "    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\r",
+                  "    \"title\": \"Generated schema for Root\",\r",
+                  "    \"type\": \"object\",\r",
+                  "    \"properties\": {\r",
+                  "        \"message\": {\r",
+                  "            \"type\": \"string\"\r",
+                  "        }\r",
+                  "    },\r",
+                  "    \"required\": [\r",
+                  "        \"message\"\r",
+                  "    ]\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Valida Mensagem\", function () {\r",
+                  "    pm.expect(pm.response.json().message).to.eql(\"User updated successfully\");\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Schema é valido\", function (){\r",
+                  " \r",
+                  "        pm.expect(tv4.validate(pm.response.json(), pm.globals.get('schema'))).to.be.true;\r",
+                  " });\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n\"id\": 99,\r\n\"username\": \"Alexandre\",\r\n\"email\": \"Alexandre@teste.com\",\r\n\"password\": \"Alexandre123\"\r\n}\r\n\r\n"
+            },
+            "url": {
+              "raw": "{{baseURL}}/users/{{userID}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "users",
+                "{{userID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete_userID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "pm.test('Valida Mensagem', function () {\r",
+                  "    pm.expect(pm.response.json().message).to.eql('User deleted successfully');\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/users/{{userId}}",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "pm.globals.unset(\"schema\");\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "token",
+                "value": "Alexandre",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"donero\",\r\n    \"password\": \"ewedon\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/login",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

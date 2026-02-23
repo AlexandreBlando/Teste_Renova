@@ -1,0 +1,1 @@
+select * from orders where ShippedDate is null
